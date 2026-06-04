@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>คนละครึ่ง 60/40</title>
+
+<meta name="theme-color" content="#dff5df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="คนละครึ่ง">
+
+<style>
+body{
+margin:0;
+padding:20px;
+font-family:Arial,sans-serif;
+background:#dff5df;
+}
+
+.container{
+max-width:420px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:25px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#2e7d32;
+}
+
+.badge{
+background:#4caf50;
+color:white;
+padding:10px;
+border-radius:20px;
+text-align:center;
+font-size:22px;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+font-size:24px;
+border-radius:15px;
+border:1px solid #ccc;
+margin-bottom:15px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:15px;
+font-size:22px;
+border:none;
+border-radius:15px;
+background:#4caf50;
+color:white;
+margin-bottom:10px;
+}
+
+canvas{
+display:block;
+margin:auto;
+}
+
+.result{
+background:#f5f5f5;
+padding:15px;
+border-radius:15px;
+margin-top:10px;
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>คนละครึ่ง 60/40</h1>
+
+<div class="badge">
+วงเงินรัฐ 200 บาท
+</div>
+
+<canvas id="gauge" width="300" height="180"></canvas>
+
+<input type="number"
+id="money"
+placeholder="เราเติมเงิน">
+
+<button onclick="calculate()">
+คำนวณ
+</button>
+
+<button onclick="resetApp()">
+RESET
+</button>
+
+<div class="result">
+รัฐช่วย :
+<span id="state">0.00</span>
+บาท
+</div>
+
+<div class="result">
+ซื้อของได้ :
+<span id="total">0.00</span>
+บาท
+</div>
+
+<div class="result">
+วงเงินรัฐคงเหลือ :
+<span id="remain">200.00</span>
+บาท
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function drawGauge(percent){
+
+const canvas=
+document.getElementById("gauge");
+
+const ctx=
+canvas.getContext("2d");
+
+ctx.clearRect(
+0,0,
+canvas.width,
+canvas.height
+);
+
+const x=150;
+const y=150;
+const r=110;
+
+ctx.beginPath();
+ctx.arc(
+x,y,r,
+Math.PI,
+2*Math.PI
+);
+ctx.lineWidth=18;
+ctx.strokeStyle="#ddd";
+ctx.stroke();
+
+const angle=
+Math.PI+
+(percent/100)*Math.PI;
+
+ctx.beginPath();
+ctx.moveTo(x,y);
+
+ctx.lineTo(
+x+90*Math.cos(angle),
+y+90*Math.sin(angle)
+);
+
+ctx.lineWidth=5;
+ctx.strokeStyle="#ff5722";
+ctx.stroke();
+}
+
+function calculate(){
+
+let money=
+parseFloat(
+document.getElementById("money").value
+)||0;
+
+let total=
+money/0.4;
+
+let state=
+total*0.6;
+
+if(state>200){
+state=200;
+}
+
+let remain=
+200-state;
+
+document.getElementById("state").innerHTML=
+state.toFixed(2);
+
+document.getElementById("total").innerHTML=
+total.toFixed(2);
+
+document.getElementById("remain").innerHTML=
+remain.toFixed(2);
+
+drawGauge(
+(state/200)*100
+);
+}
+
+function resetApp(){
+
+document.getElementById("money").value="";
+
+document.getElementById("state").innerHTML="0.00";
+document.getElementById("total").innerHTML="0.00";
+document.getElementById("remain").innerHTML="200.00";
+
+drawGauge(0);
+}
+
+drawGauge(0);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "คนละครึ่ง 60/40",
+  "short_name": "60/40",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#dff5df",
+  "theme_color": "#dff5df"
+}
